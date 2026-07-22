@@ -6,18 +6,18 @@ Everything here is free to use and customize for your own blog.
 
 ## 🌷 Available Widgets
 
-### 📝 Sticky Note About Me Widget
+### Sticky Note About Me Widget
 
-A pastel sticky note style "About Me" card with:
+A sticky note style "About Me" card with:
 
-- ✨ Cute handwritten fonts
-- 🖼️ Custom profile photo
-- 📌 Optional push pin or sticker
-- 🎨 Easy color customization
-- 💕 Works in Blogger HTML gadgets
+-  editable fonts
+-  profile photo
+-  push pin or sticker
+-  super easy color customization
+-  works in Blogger HTML gadgets
 
 **File:**
 
 `stickynote`
 
-More widgets coming soon!
+more widgets coming soon!
