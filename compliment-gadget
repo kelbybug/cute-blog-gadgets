@@ -1,0 +1,355 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Emilys+Candy&family=Quicksand:wght@400;600&display=swap');
+
+.compliment-box {
+  width: calc(100% - 24px);
+  max-width: 500px;
+  box-sizing: border-box;
+  margin: 16px auto;
+  padding: 22px 16px 25px;
+  text-align: center;
+
+  background: #fff7fa;
+
+  border: 3px solid #96355d;
+  border-radius: 26px;
+  box-shadow: 8px 9px 0 #704838;
+
+  font-family: 'Quicksand', sans-serif;
+  color: #704838;
+}
+
+.compliment-title {
+  margin: 0 0 14px;
+  text-align: center;
+
+  font-family: 'Emilys Candy', cursive;
+  font-size: 28px;
+  line-height: 1.05;
+
+  color: #a52f63;
+  text-shadow: 2px 2px 0 #ffc4dc;
+}
+
+.compliment-subtitle {
+  max-width: 255px;
+  margin: 0 auto 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #704838;
+}
+
+.compliment-message {
+  min-height: 58px;
+  box-sizing: border-box;
+  margin: 0 auto 18px;
+  padding: 14px 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  border: 2px dashed #ff86bd;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 4px #fff2f7;
+
+  color: #a52f63;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.compliment-button {
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 11px 18px;
+
+  background: #ff83bd;
+  border: 2px solid #96355d;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #704838;
+
+  color: #702546;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.compliment-button:hover {
+  background: #ffa7d0;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #704838;
+}
+
+.compliment-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #704838;
+}
+
+.compliment-sparkle {
+  display: inline-block;
+  animation: complimentSparkle 0.4s ease;
+}
+
+@keyframes complimentSparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  70% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+</style>
+
+<div class="compliment-box! made by kae - sugarplumblondie">
+  <div class="compliment-title">
+  a<br />
+  compliment<br />
+  for you ♡
+</div>
+
+  <div class="compliment-subtitle">
+    filling ur cup with sweetness
+  </div>
+
+  <div class="compliment-message" id="complimentMessage">
+    click the button for a tiny confidence boost!
+  </div>
+
+  <button
+    class="compliment-button"
+    type="button"
+    onclick="showRandomCompliment()"
+  >
+    give me a compliment
+  
+</button
+></div>
+<script>
+const compliments = [
+  "you're literally so cute",
+  "your smile is contagious",
+  "your outfit eats every time",
+  "your hair looks so good today",
+  "your eyeliner is behaving today",
+  "your nails are adorable",
+  "your jewelry pulls the whole outfit together",
+  "you have such pretty eyes",
+  "your smile could fix someone's bad day",
+  "you look so effortlessly pretty",
+  "you're glowing",
+  "your aesthetic is everything",
+  "you always look put together",
+  "your style is so you",
+  "you make casual look cute",
+  "you have the sweetest laugh",
+  "your confidence looks good on you",
+  "you're so photogenic",
+  "you make everything look cozy",
+  "your vibe is unmatched",
+  "you have really good taste",
+  "you make people feel comfortable",
+  "you're impossible not to like",
+  "you're easy to root for",
+  "you have such calming energy",
+  "you're genuinely kind",
+  "people feel safe around you",
+  "you're such a good friend",
+  "you always know what to say",
+  "you're funny without trying",
+  "your energy is comforting",
+  "you make people smile",
+  "you have the biggest heart",
+  "you're thoughtful in the best way",
+  "you're such a good listener",
+  "you're one of those people everyone remembers",
+  "you're the friend everyone wants",
+  "you make ordinary days feel better",
+  "you make people feel included",
+  "you're the kind of person people trust",
+  "you're doing better than you think",
+  "you've got this",
+  "you're stronger than you realize",
+  "you're growing every day",
+  "you're becoming the person you're meant to be",
+  "you're enough",
+  "keep going",
+  "you're making yourself proud",
+  "your future is so bright",
+  "you're capable of amazing things",
+  "you're so much cooler than you think",
+  "you deserve good things",
+  "you're exactly where you need to be",
+  "you make the world a little softer",
+  "someone is so thankful they know you",
+  "you're someone's favorite notification",
+  "you're someone's safe place",
+  "someone smiled because of you today",
+  "you deserve soft days",
+  "i'm rooting for you",
+  "you deserve happiness",
+  "you deserve peace",
+  "never doubt yourself",
+  "you're doing amazing",
+  "i'm so glad you're here",
+  "you deserve flowers just because",
+  "you deserve a little treat today",
+  "i hope your coffee is perfect",
+  "i hope your fries are always hot",
+  "i hope every traffic light is green for you",
+  "i hope your favorite song comes on today",
+  "i hope you find money in your pocket",
+  "i hope your package arrives early",
+  "i hope today surprises you in the best way",
+  "i hope you laugh a lot today",
+  "i hope you sleep really well tonight",
+  "i hope you get complimented today",
+  "i hope your pillow is always cold",
+  "i hope your blanket is extra cozy tonight",
+  "i hope something makes you smile today",
+  "your playlists are probably elite",
+  "i know your pinterest boards are so cute",
+  "your camera roll is probably adorable",
+  "i bet your room smells amazing",
+  "you seem like you'd give the best gifts",
+  "you have elite music taste",
+  "your coffee order probably never misses",
+  "your perfume probably smells amazing",
+  "your favorite hoodie is probably the comfiest",
+  "i just know you have cute mugs",
+  "i know your handwriting is adorable",
+  "you seem like you'd have really good book recommendations",
+  "you'd be so fun to thrift with",
+  "i know your pinterest feed is elite",
+  "you seem like someone who always picks the best restaurants",
+  "your phone case is probably cute",
+  "i know your lockscreen is adorable",
+  "your tote bag probably has everything anyone could need",
+  "you always know the cutest places",
+  "you have really good taste in little things",
+  "your selfies probably eat every time",
+  "your mirror selfies are iconic",
+  "your selfies deserve more likes",
+  "your smile looks so genuine",
+  "you always find your angle",
+  "you make every picture feel warm",
+  "you're effortlessly pretty",
+  "you're literally glowing",
+  "you make simple outfits look expensive",
+  "you could make a trash bag look cute",
+  "your eyes sparkle when you smile",
+  "you're prettier than you know",
+  "you're so naturally beautiful",
+  "you're adorable",
+  "you're gorgeous",
+  "you're stunning",
+  "you're beautiful inside and out",
+  "you light up a room",
+  "you're a whole vibe",
+  "you're such a sweetheart",
+  "you're lovely",
+  "you're a gem",
+  "you're a joy to be around",
+  "you're the kind of person people miss when you're gone",
+  "you're unforgettable",
+  "you're so easy to talk to",
+  "you make people feel important",
+  "you notice the little things",
+  "you're thoughtful",
+  "you're so genuine",
+  "you're so lovable",
+  "your kindness doesn't go unnoticed",
+  "your heart is beautiful",
+  "you're exactly the kind of person the world needs",
+  "you make life feel lighter",
+  "you're the kind of person people hope they sit next to",
+  "you're the best kind of company",
+  "you're easy to be around",
+  "you're refreshing",
+  "you're so fun",
+  "you're cooler than you know",
+  "you're effortlessly funny",
+  "you're a good human",
+  "your laugh is contagious",
+  "you deserve to be celebrated",
+  "you deserve every good thing coming your way",
+  "you're blooming",
+  "you're doing incredible",
+  "you're making progress even when it doesn't feel like it",
+  "you're allowed to take up space",
+  "you're allowed to rest",
+  "you matter",
+  "you belong here",
+  "the world is better with you in it",
+  "you're making a difference",
+  "you inspire people more than you know",
+  "you're quietly amazing",
+  "your presence is comforting",
+  "you're a ray of sunshine",
+  "you make everything feel a little brighter",
+  "you're the kind of person people think about after they leave",
+  "you leave places better than you found them",
+  "your kindness is contagious",
+  "you're someone worth knowing",
+  "you're exactly enough",
+  "i hope something wonderful happens to you today",
+  "i hope you catch every green light",
+  "i hope your charger reaches your bed",
+  "i hope your lip gloss never gets lost",
+  "i hope your mascara behaves",
+  "i hope your hair does exactly what you want today",
+  "i hope your drink is made perfectly",
+  "i hope your food is always delicious",
+  "i hope you always get the window seat",
+  "i hope someone tells you how appreciated you are",
+  "i hope today feels easy",
+  "i hope you get the best parking spot",
+  "i hope your group project partners actually do the work",
+  "i hope your photos turn out exactly how you wanted",
+  "i hope your flowers bloom forever",
+  "you deserve a sweet little life",
+  "you're the cutest",
+  "you're iconic",
+  "you're a 10",
+  "you're pure good energy",
+  "you're one in a million",
+  "you're such a bright light",
+  "keep shining",
+  "never stop being you",
+  "you're loved more than you know"
+];
+
+let previousCompliment = -1;
+
+function showRandomCompliment() {
+  const messageBox = document.getElementById("complimentMessage");
+  let randomIndex;
+
+  do {
+    randomIndex = Math.floor(Math.random() * compliments.length);
+  } while (
+    randomIndex === previousCompliment &&
+    compliments.length > 1
+  );
+
+  previousCompliment = randomIndex;
+
+  messageBox.innerHTML =
+    '<span class="compliment-sparkle">' +
+    compliments[randomIndex] +
+    "</span>";
+}
+</script>
